@@ -1,33 +1,90 @@
 // Smitec Communication - shared scripts
 document.addEventListener('DOMContentLoaded', function () {
 
-  // ----- Dropdown navigation -----
+  /* ============================================================
+     DROPDOWN — click + hover to open (desktop)
+     ============================================================ */
   const dropdown = document.querySelector('.nav-dropdown');
-  const btn = document.querySelector('.nav-dropdown-btn');
+  const dropdownBtn = document.querySelector('.nav-dropdown-btn');
 
-  if (dropdown && btn) {
-    btn.addEventListener('click', function (e) {
+  if (dropdown && dropdownBtn) {
+    // Click toggle
+    dropdownBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       dropdown.classList.toggle('open');
     });
 
-    // Close when clicking outside
-    document.addEventListener('click', function () {
-      dropdown.classList.remove('open');
+    // Hover to open (desktop only — pointer: fine)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let hoverTimer;
+
+      dropdown.addEventListener('mouseenter', function () {
+        clearTimeout(hoverTimer);
+        dropdown.classList.add('open');
+      });
+
+      dropdown.addEventListener('mouseleave', function () {
+        hoverTimer = setTimeout(() => dropdown.classList.remove('open'), 150);
+      });
+    }
+
+    // Outside click closes
+    document.addEventListener('click', function (e) {
+      if (!dropdown.contains(e.target)) dropdown.classList.remove('open');
     });
 
-    // Close on Escape key
+    // Esc closes
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') dropdown.classList.remove('open');
     });
 
-    // Close after clicking a link
+    // Close after clicking any link
     dropdown.querySelectorAll('.nav-dropdown-content a').forEach(link => {
       link.addEventListener('click', () => dropdown.classList.remove('open'));
     });
   }
 
-  // ----- Gallery lightbox (if on gallery page) -----
+  /* ============================================================
+     SLIDE-IN SIDEBAR MENU
+     ============================================================ */
+  const sidebarToggle = document.querySelector('.sidebar-toggle');
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebar-overlay');
+  const sidebarClose = document.getElementById('sidebar-close');
+
+  function openSidebar() {
+    if (!sidebar || !overlay) return;
+    sidebar.classList.add('open');
+    overlay.classList.add('open');
+    document.body.classList.add('sidebar-open');
+  }
+
+  function closeSidebar() {
+    if (!sidebar || !overlay) return;
+    sidebar.classList.remove('open');
+    overlay.classList.remove('open');
+    document.body.classList.remove('sidebar-open');
+  }
+
+  if (sidebarToggle) sidebarToggle.addEventListener('click', openSidebar);
+  if (sidebarClose) sidebarClose.addEventListener('click', closeSidebar);
+  if (overlay) overlay.addEventListener('click', closeSidebar);
+
+  // Esc closes sidebar
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSidebar();
+  });
+
+  // Close sidebar on link click
+  if (sidebar) {
+    sidebar.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeSidebar);
+    });
+  }
+
+  /* ============================================================
+     GALLERY LIGHTBOX (unchanged)
+     ============================================================ */
   const galleryImages = document.querySelectorAll('.gallery-item img');
   if (galleryImages.length) {
     const lightbox = document.createElement('div');
