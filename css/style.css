@@ -606,6 +606,115 @@ footer {
   box-shadow: 0 12px 25px -10px rgba(0, 0, 0, 0.15);
 }
 
+/* ---------- Dropdown Navigation ---------- */
+.nav-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-dropdown-btn {
+  background: transparent;
+  border: 1.5px solid #e2e8f0;
+  color: #1e293b;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 10px 20px;
+  border-radius: 40px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.nav-dropdown-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.nav-dropdown-btn i {
+  font-size: 0.8rem;
+  transition: transform 0.25s ease;
+}
+
+.nav-dropdown.open .nav-dropdown-btn i {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-content {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: #ffffff;
+  min-width: 220px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.18);
+  border: 1px solid #eef2f6;
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.25s ease;
+  z-index: 200;
+}
+
+.nav-dropdown.open .nav-dropdown-content {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown-content a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #1e293b;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: 12px;
+  transition: all 0.15s ease;
+}
+
+.nav-dropdown-content a i {
+  color: #2563eb;
+  width: 18px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.nav-dropdown-content a:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.nav-dropdown-content a.active {
+  background: #dbeafe;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.nav-dropdown-divider {
+  height: 1px;
+  background: #eef2f6;
+  margin: 6px 8px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-dropdown-content {
+    right: auto;
+    left: 50%;
+    transform: translate(-50%, -8px);
+  }
+  .nav-dropdown.open .nav-dropdown-content {
+    transform: translate(-50%, 0);
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 992px) {
   .hero-grid, .about-grid, .contact-grid {
