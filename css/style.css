@@ -606,12 +606,17 @@ footer {
   box-shadow: 0 12px 25px -10px rgba(0, 0, 0, 0.15);
 }
 
-/* ---------- Dropdown Navigation (Premium) ---------- */
+/* ============================================================
+   NAVIGATION — Premium Dropdown + Slide-in Sidebar Menu
+   ============================================================ */
+
+/* ---------- Dropdown Wrapper ---------- */
 .nav-dropdown {
   position: relative;
   display: inline-block;
 }
 
+/* ---------- Main Menu Button ---------- */
 .nav-dropdown-btn {
   position: relative;
   background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
@@ -647,9 +652,7 @@ footer {
 
 .nav-dropdown-btn:hover::before { opacity: 1; }
 
-.nav-dropdown-btn .menu-icon {
-  font-size: 0.95rem;
-}
+.nav-dropdown-btn .menu-icon { font-size: 0.95rem; }
 
 .nav-dropdown-btn .chevron {
   font-size: 0.7rem;
@@ -660,7 +663,7 @@ footer {
   transform: rotate(180deg);
 }
 
-/* Live status dot */
+/* Status dot */
 .nav-status-dot {
   width: 8px;
   height: 8px;
@@ -678,7 +681,7 @@ footer {
   100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
 }
 
-/* Dropdown panel */
+/* ---------- Dropdown Panel ---------- */
 .nav-dropdown-content {
   position: absolute;
   top: calc(100% + 14px);
@@ -780,6 +783,252 @@ footer {
 .nav-dropdown-content .cta-link:hover i:first-child {
   background: rgba(255, 255, 255, 0.3);
   color: #ffffff;
+}
+
+/* ============================================================
+   SLIDE-IN SIDEBAR MENU
+   ============================================================ */
+
+/* Menu trigger button (hamburger) — visible only where needed */
+.sidebar-toggle {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  color: #1e293b;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-toggle:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.3);
+}
+
+/* Overlay */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  z-index: 900;
+}
+
+.sidebar-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Drawer */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 320px;
+  max-width: 88vw;
+  background: #ffffff;
+  box-shadow: 12px 0 40px -10px rgba(15, 23, 42, 0.25);
+  z-index: 950;
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+/* Sidebar header */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.sidebar-header .logo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.sidebar-header .logo span { color: #2563eb; }
+
+.sidebar-header .logo small {
+  display: block;
+  font-size: 0.72rem;
+  color: #475569;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.sidebar-close {
+  background: #f1f5f9;
+  border: none;
+  color: #475569;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+  transform: rotate(90deg);
+}
+
+/* Sidebar links */
+.sidebar-links {
+  list-style: none;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-grow: 1;
+}
+
+.sidebar-links a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  color: #1e293b;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.98rem;
+  border-radius: 14px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-links a i {
+  color: #2563eb;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  background: #eff6ff;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-links a:hover {
+  background: #f8fafc;
+  color: #2563eb;
+  transform: translateX(4px);
+}
+
+.sidebar-links a:hover i {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.sidebar-links a.active {
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.sidebar-links a.active i {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* Divider */
+.sidebar-divider {
+  height: 1px;
+  background: #eef2f6;
+  margin: 10px 16px;
+}
+
+/* Sidebar CTA */
+.sidebar-cta {
+  padding: 20px 24px 28px;
+}
+
+.sidebar-cta .btn {
+  width: 100%;
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 1rem;
+  border-radius: 14px;
+}
+
+/* Sidebar footer (contact quick info) */
+.sidebar-footer {
+  padding: 20px 24px 28px;
+  border-top: 1px solid #eef2f6;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.sidebar-footer p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.sidebar-footer i {
+  color: #2563eb;
+  width: 16px;
+}
+
+/* Lock scroll when sidebar open */
+body.sidebar-open {
+  overflow: hidden;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .nav-dropdown-content {
+    right: auto;
+    left: 50%;
+    transform: translate(-50%, -12px) scale(0.97);
+    transform-origin: top center;
+  }
+  .nav-dropdown.open .nav-dropdown-content {
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  /* Hide desktop hover dropdown on mobile — sidebar takes over */
+  .nav-dropdown-content {
+    display: none;
+  }
+
+  .sidebar {
+    width: 300px;
+  }
+}
+
+/* Hide the sidebar toggle on very large screens if you want only dropdown */
+@media (min-width: 1200px) {
+  /* If you'd rather hide the sidebar button on desktop, uncomment: */
+  /* .sidebar-toggle { display: none; } */
 }
 
 /* Mobile */
